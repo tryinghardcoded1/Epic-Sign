@@ -64,6 +64,13 @@ export function CinematicHero() {
     el.setAttribute('playsinline', 'true');
     el.setAttribute('webkit-playsinline', 'true');
 
+    if (!el.paused && !el.ended && el.readyState >= 2) {
+      setIsAutoplayBlocked(false);
+      setIsPaused(false);
+      setVideoReady(true);
+      return;
+    }
+
     const playPromise = el.play();
     if (playPromise && typeof playPromise.then === 'function') {
       playPromise
@@ -81,7 +88,6 @@ export function CinematicHero() {
           // Autoplay blocked by browser policy or battery saver: show poster + 1-tap play button
           setIsAutoplayBlocked(true);
           setIsPaused(true);
-          setVideoReady(false);
         });
     }
   }, []);
@@ -241,7 +247,10 @@ export function CinematicHero() {
               setVideoReady(true);
             }}
             onCanPlay={() => {
+              const el = videoRef.current;
+              if (!el) return;
               if (!manualPausedRef.current && !reducedMotionRef.current && !isAutoplayBlocked && isInViewRef.current) {
+                attemptPlay(el);
                 setVideoReady(true);
               }
             }}
