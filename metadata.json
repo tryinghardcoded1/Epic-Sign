@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Epic Signs \u0026 Graphics",
+  "description": "Custom storefront signs, channel letters, awnings, window graphics, vehicle wraps, interior signage, online print shop, and interactive quote requests across NYC, Long Island, and Central NJ.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

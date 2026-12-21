@@ -1,0 +1,480 @@
+import type { ProductRecord, ServiceAreaRecord } from '../types/site';
+
+export const PRODUCTS_DATA: ProductRecord[] = [
+  {
+    slug: 'light-box-signs',
+    path: '/products/light-box-signs',
+    title: 'Light box signs in NYC, Long Island & Central NJ | Epic Signs & Graphics',
+    name: 'Light box signs',
+    shortDesc: 'An illuminated cabinet that puts your name and message on one clear graphic face.',
+    categoryLabel: 'STOREFRONT SIGNS',
+    heroTitle: 'Custom light box signs for clear storefront identification.',
+    heroLead: 'Bring the business name, logo, and essential message together on an illuminated cabinet face. A light box can be considered for a new storefront or as part of a review of an existing sign.',
+    heroImage: {
+      src: '/images/labranche-sign-photo.webp',
+      alt: 'Workshop photograph: rectangular sign layout for Light box signs',
+    },
+    heroImageCaption: 'Workshop photograph: rectangular sign layout',
+    overviewParagraphs: [
+      'A light box uses a cabinet and a graphic face to present the sign as one continuous composition. That is different from individually fabricated letters: the background, logo, and supporting wording can be organized across a single face. The cabinet, graphic material, lighting, and mounting should be specified together.',
+      'For an existing light box, a replacement face may be suitable if the cabinet and lighting are in appropriate condition. A face change, a lighting repair, and a complete cabinet replacement are different scopes. Send current photos so the project discussion accounts for what is actually installed.',
+    ],
+    optionsTitle: 'Light box signs options.',
+    options: [
+      { title: 'New cabinet and graphic face', description: 'Review the overall size, depth, face layout, lighting, power, and mounting for a new installation.' },
+      { title: 'Replacement graphic face', description: 'Update the business name or artwork on a suitable cabinet, with existing dimensions and condition confirmed.' },
+      { title: 'Coordinated sign package', description: 'Plan the light box alongside door lettering, window graphics, or other storefront pieces.' },
+    ],
+    designParagraphs: [
+      'Prioritize the business name and the most useful secondary information. The whole face does not need to be filled with text. Good spacing and contrast help the primary identity remain readable, while longer service lists can move to a window or separate panel.',
+      'An illuminated face should be discussed in both daylight and its lit condition. Material and color choices affect appearance, and the cabinet’s size affects how graphics fit. A final proof should confirm exact wording, the logo, the face dimensions, and the relationship between the illuminated background and the lettering.',
+    ],
+    planningBlocks: [
+      { title: 'Existing cabinet review', description: 'Photograph the front, visible edges, and accessible cabinet details. Note uneven lighting, damage, or parts that appear loose.' },
+      { title: 'Site and mounting', description: 'Show the façade, available sign area, installation height, and any property guidelines. Power and access responsibilities are confirmed with the scope.' },
+      { title: 'Price and scope', description: 'Size, cabinet construction, face specification, lighting, artwork, removal, and installation can all change the quote.' },
+    ],
+    whatToSend: [
+      'Project address and storefront photos.',
+      'Approximate cabinet or available-area width × height with units.',
+      'Logo, exact wording, and lighting preference.',
+      'Existing cabinet condition and requested removal or reuse.',
+      'Design, production, and installation requirements.',
+    ],
+    faqTitle: 'Light box signs:\ncommon questions.',
+    faqs: [
+      { question: 'Can you change only the face?', answer: 'We can review that option. The existing face dimensions, cabinet construction, and condition need confirmation before a replacement is specified.' },
+      { question: 'Is a light box the same as channel letters?', answer: 'No. A cabinet presents the graphics on one face. Channel letters are individual fabricated characters or logo shapes. Both can be considered for a storefront, depending on the design and location.' },
+      { question: 'Can a logo and several lines of text fit?', answer: 'Yes, subject to the face size and readable letter proportions. We help organize the primary name and supporting information rather than giving every line equal emphasis.' },
+      { question: 'Will the colors look identical when the sign is lit?', answer: 'Illumination can change the appearance. Discuss the desired day and night look so the face materials and graphics can be reviewed as a system.' },
+      { question: 'What if the old cabinet has dark spots?', answer: 'Include that in the request. Lighting condition should be reviewed separately from the new artwork or face; changing the graphic does not establish that the lighting is working correctly.' },
+      { question: 'What should I send for a quote?', answer: 'Send the location, photos, approximate size, exact artwork content, and whether you want a new sign or a review of an existing one.' },
+    ],
+    parentService: { name: 'Storefront signs', href: '/services/storefront-signs', description: 'Make your business easy to find and hard to miss.' },
+    siblingProduct: { label: 'Blade signs', href: '/products/blade-signs' },
+    industryLinks: [
+      { label: 'Delis & grocery stores', href: '/industries/delis-grocery-stores' },
+      { label: 'Restaurants & cafés', href: '/industries/restaurants-cafes' },
+      { label: 'Beauty salons & barbershops', href: '/industries/beauty-salons' },
+    ],
+  },
+  {
+    slug: 'blade-signs',
+    path: '/products/blade-signs',
+    title: 'Blade signs in NYC, Long Island & Central NJ | Epic Signs & Graphics',
+    name: 'Blade signs',
+    shortDesc: 'A projecting sign for people approaching along the sidewalk.',
+    categoryLabel: 'STOREFRONT SIGNS',
+    heroTitle: 'Custom blade signs for another angle on your business.',
+    heroLead: 'Help people recognize the business while approaching along the block. A blade sign projects from the façade, giving the name or logo a viewing angle different from the main wall sign.',
+    heroImage: {
+      src: '/images/blade-sign-diagram.svg',
+      alt: 'Planning illustration for Blade signs',
+    },
+    heroImageCaption: 'Planning illustration',
+    overviewParagraphs: [
+      'A projecting sign can complement the primary storefront identity where a side-on view matters. It is often a smaller graphic surface than the main sign, so the most effective starting point is a concise name, recognizable symbol, or short category. Placement and mounting must be reviewed for the actual building.',
+      'A blade sign is a complete physical assembly, not simply a printed image. Shape, face construction, single- or double-sided graphics, bracket, attachment, and any proposed lighting belong in the specification. The quote should identify the intended construction and installation scope.',
+    ],
+    optionsTitle: 'Blade signs options.',
+    options: [
+      { title: 'Flat double-sided format', description: 'A clear graphic treatment on both visible sides, reviewed for the appropriate panel and support construction.' },
+      { title: 'Custom shape', description: 'A logo outline or other shape evaluated for production, structural support, and readability.' },
+      { title: 'Illuminated direction', description: 'Lighting can be reviewed where the design, mounting, power, and property conditions suit it.' },
+    ],
+    designParagraphs: [
+      'A blade sign should make sense at a glance. A logo that is recognizable on a business card may need a simpler arrangement at the available size. Keep fine lettering secondary and consider how the two sides will be seen by people approaching from opposite directions.',
+      'The main wall sign and the projecting sign should feel connected without needing to repeat the entire message. We review the storefront photo to see how the bracket, sign shape, façade, and neighboring elements relate. Final positioning, attachment points, and any location requirements are confirmed before fabrication and installation.',
+    ],
+    planningBlocks: [
+      { title: 'The approach view', description: 'Send a photo looking along the sidewalk as well as a front view. This helps show what a projecting format is intended to solve.' },
+      { title: 'Mounting and clearance', description: 'Provide the proposed location and any property criteria. Projection, clearances, attachment, access, and approvals require site-specific review.' },
+      { title: 'Complete assembly', description: 'Specify whether the request includes artwork, the sign body, bracket, removal of an old sign, and installation.' },
+    ],
+    whatToSend: [
+      'Address, front photo, and views along the sidewalk.',
+      'Desired shape and approximate sign dimensions.',
+      'Logo or exact short wording for both faces.',
+      'Existing bracket or sign photos, if relevant.',
+      'Lighting preference and known property guidelines.',
+    ],
+    faqTitle: 'Blade signs:\ncommon questions.',
+    faqs: [
+      { question: 'Can both sides have graphics?', answer: 'Yes. A double-sided layout is a common project direction. We confirm the text and orientation of each face in the proof.' },
+      { question: 'Can it be cut to my logo shape?', answer: 'We can review the outline for production and support requirements. Small features and the proposed size may influence the final construction.' },
+      { question: 'Can you use my existing bracket?', answer: 'Possibly, subject to condition, dimensions, attachment, and compatibility. Include close photos and any known information about the existing assembly.' },
+      { question: 'Does a blade sign replace my main sign?', answer: 'It can complement the main sign by adding a different viewing angle. The right combination depends on the façade, message, and how customers approach.' },
+      { question: 'Can it be illuminated?', answer: 'We can discuss an illuminated direction. The construction, wiring, power, mounting, and site requirements need to be included in the review.' },
+      { question: 'How do I choose the size?', answer: 'Start with the desired readable message and the proposed location. Available space, the bracket, projection, and site-specific requirements help determine suitable dimensions.' },
+    ],
+    parentService: { name: 'Storefront signs', href: '/services/storefront-signs', description: 'Make your business easy to find and hard to miss.' },
+    siblingProduct: { label: 'Light box signs', href: '/products/light-box-signs' },
+    industryLinks: [
+      { label: 'Restaurants & cafés', href: '/industries/restaurants-cafes' },
+      { label: 'Beauty salons & barbershops', href: '/industries/beauty-salons' },
+      { label: 'Delis & grocery stores', href: '/industries/delis-grocery-stores' },
+    ],
+  },
+  {
+    slug: 'awning-recovery',
+    path: '/products/awning-recovery',
+    title: 'Awning recovery in NYC, Long Island & Central NJ | Epic Signs & Graphics',
+    name: 'Awning recovery',
+    shortDesc: 'A new cover and graphic layout for a suitable existing awning frame.',
+    categoryLabel: 'AWNINGS',
+    heroTitle: 'Awning recovery with a fresh cover and clear branding.',
+    heroLead: 'Give a suitable existing awning a new cover and graphic direction. Recovery begins with the frame and attachment condition, then brings the cover color and visible wording together.',
+    heroImage: {
+      src: '/images/flatlands-bakery-photo.webp',
+      alt: 'Original portfolio photo: awning layout for Awning recovery',
+    },
+    heroImageCaption: 'Original portfolio photo: awning layout',
+    overviewParagraphs: [
+      'Awning recovery replaces the cover on an existing frame that is suitable for continued use. It can refresh worn graphics or an outdated business identity while retaining the established shape. The condition of the frame, attachment points, and underlying structure must be reviewed before that approach is confirmed.',
+      'A request for a new cover should identify whether the shape, projection, or frame also needs to change. Those changes may involve work beyond recovery. Front and side photographs help clarify the project early, including the information that belongs on the front, sides, and valance.',
+    ],
+    optionsTitle: 'Awning recovery options.',
+    options: [
+      { title: 'Cover and graphics refresh', description: 'Review a new cover color and a coordinated name or logo layout for the existing shape.' },
+      { title: 'Rebrand on an existing frame', description: 'Plan updated identity and wording while checking whether the frame remains suitable.' },
+      { title: 'Frame work or new construction review', description: 'If the structure, shape, or attachment needs changes, identify that work separately from cover recovery.' },
+    ],
+    designParagraphs: [
+      'The front surface can give priority to the organization or business name. The valance can carry concise supporting details, such as the address. Side panels may add information for another approach view. Each face should be reviewed separately so the final layout fits the physical proportions.',
+      'The cover color should work with both the brand and the building. A recovery is also a useful time to simplify a layout that has accumulated too much text. Send the existing wording and mark what should remain, change, or move to a window or other sign.',
+    ],
+    planningBlocks: [
+      { title: 'Frame condition', description: 'Show visible damage, corrosion, loose areas, or changes in shape. A cover cannot resolve an unsuitable frame.' },
+      { title: 'Dimensions and faces', description: 'Include approximate width, projection, front height, and valance height, with units and clearly labeled measurements.' },
+      { title: 'Removal and installation', description: 'Confirm whether the quote should cover existing-cover removal, preparation, cover work, frame work, and installation.' },
+    ],
+    whatToSend: [
+      'Front and side photos of the complete awning.',
+      'Closer photographs showing accessible frame condition.',
+      'Approximate width, projection, and visible face dimensions.',
+      'Desired cover color, logo, and exact wording for every face.',
+      'Any planned shape change and the target date.',
+    ],
+    faqTitle: 'Awning recovery:\ncommon questions.',
+    faqs: [
+      { question: 'Can every old awning be recovered?', answer: 'No. Suitability depends on the frame and attachments. Photos can start the review, followed by the measurements and condition information needed for a final plan.' },
+      { question: 'Can I keep the current shape?', answer: 'Recovery can retain the shape where the existing frame is suitable. A different shape or projection may involve additional frame work.' },
+      { question: 'Can you change the business name?', answer: 'Yes. Provide the exact new wording and logo, along with the cover direction. The proof should identify the graphics on every visible face.' },
+      { question: 'Can the old lettering simply be covered?', answer: 'The approach depends on the existing cover, graphics, condition, and desired result. A new cover and an alteration to old graphics are different scopes.' },
+      { question: 'What affects a recovery quote?', answer: 'Size, shape, cover specification, graphic coverage, frame condition, access, and the agreed removal and installation work all matter.' },
+      { question: 'What if I do not know the measurements?', answer: 'Send clear front and side photos and any approximate dimensions you can obtain safely. Identify those measurements as estimates; final dimensions are confirmed before production.' },
+    ],
+    parentService: { name: 'Awnings', href: '/services/awnings', description: 'A coordinated entrance with color, coverage, and identity.' },
+    industryLinks: [
+      { label: 'Restaurants & cafés', href: '/industries/restaurants-cafes' },
+      { label: 'Beauty salons & barbershops', href: '/industries/beauty-salons' },
+      { label: 'Churches & community spaces', href: '/industries/churches-community-spaces' },
+    ],
+  },
+  {
+    slug: 'frosted-window-film',
+    path: '/products/frosted-window-film',
+    title: 'Frosted window film in NYC, Long Island & Central NJ | Epic Signs & Graphics',
+    name: 'Frosted window film',
+    shortDesc: 'Privacy bands, decorative glass treatments, and branded frosted graphics.',
+    categoryLabel: 'WINDOW GRAPHICS',
+    heroTitle: 'Frosted window film for privacy and a finished glass layout.',
+    heroLead: 'Define privacy areas, add a subtle brand mark, or give interior glass a coordinated treatment. Frosted film is planned around the individual panes and the view you want to preserve.',
+    heroImage: {
+      src: '/images/frosted-film-diagram.svg',
+      alt: 'Planning illustration for Frosted window film',
+    },
+    heroImageCaption: 'Planning illustration',
+    overviewParagraphs: [
+      'Frosted film creates a translucent visual treatment on suitable glass. A broad privacy area, a horizontal band, and cut decorative details create different effects. The first decision is what needs to be less visible, from which direction, and how much glass should remain clear.',
+      'For a salon, reception area, meeting room, or professional office, the graphic layout should relate to how the room is used. We review the glass panels, doors, handles, and frames along with the proposed coverage. Film and application choices are confirmed for the actual surface and installation requirements.',
+    ],
+    optionsTitle: 'Frosted window film options.',
+    options: [
+      { title: 'Privacy bands', description: 'A selected height of frosted coverage with clear glass above, below, or around it.' },
+      { title: 'Broader panel coverage', description: 'A more extensive treatment where the privacy goal calls for larger covered areas.' },
+      { title: 'Branded and decorative layouts', description: 'A logo, cut shapes, or a coordinated pattern reviewed for the chosen film and pane sizes.' },
+    ],
+    designParagraphs: [
+      'Mark the areas where privacy matters instead of treating every pane the same. A seated meeting area, reception desk, and treatment room may need different coverage. Discuss the lighting and views from both sides; frosted film should not be represented as a universal security or complete-privacy solution.',
+      'A pane-by-pane drawing keeps important logo details away from handles and frames. For a multi-room project, provide one list of panes and doors with measurements and labels. That makes the artwork and installation plan easier to review consistently.',
+    ],
+    planningBlocks: [
+      { title: 'Glass and viewing goals', description: 'Identify interior or exterior glass, the view from each side, and the specific privacy or decorative purpose.' },
+      { title: 'Coverage layout', description: 'Record visible glass dimensions and mark clear areas, door hardware, and the desired top and bottom of any privacy band.' },
+      { title: 'Existing film and access', description: 'Include removal requirements, glass condition, and building access so the work can be scoped accurately.' },
+    ],
+    whatToSend: [
+      'Photos of the glass from both relevant sides.',
+      'Labeled width × height measurements for every pane.',
+      'Desired privacy band or coverage area.',
+      'Logo files and any clear or cut-out areas.',
+      'Existing film and installation-access information.',
+    ],
+    faqTitle: 'Frosted window film:\ncommon questions.',
+    faqs: [
+      { question: 'Can I include a logo?', answer: 'Yes. We can review cut shapes, clear areas, and other graphic treatments suited to the film and available pane sizes.' },
+      { question: 'Will frosted film block all visibility?', answer: 'The effect depends on the selected film, lighting, distance, and the subject behind the glass. Explain your privacy goal so the treatment can be assessed for that use.' },
+      { question: 'Can part of the window remain clear?', answer: 'Yes. Mark the clear areas in the pane layout. Bands and selected-panel coverage can preserve areas of open glass.' },
+      { question: 'Does it work on doors as well as fixed glass?', answer: 'Door glass can be included where suitable. Handles, edges, and the movement of the door need to be considered in the graphic layout.' },
+      { question: 'Can old film be removed first?', answer: 'Include that work in the brief. Removal and cleanup depend on the existing film, adhesive, glass, and access.' },
+      { question: 'What measurements do you need?', answer: 'The visible width and height of each glass pane, excluding frames, plus the placement of handles and the desired coverage.' },
+    ],
+    parentService: { name: 'Window graphics', href: '/services/window-graphics', description: 'Turn glass into useful space for branding and information.' },
+    industryLinks: [
+      { label: 'Beauty salons & barbershops', href: '/industries/beauty-salons' },
+      { label: 'Medical & professional offices', href: '/industries/medical-professional-offices' },
+    ],
+  },
+  {
+    slug: 'truck-lettering',
+    path: '/products/truck-lettering',
+    title: 'Truck & van lettering in NYC, Long Island & Central NJ | Epic Signs & Graphics',
+    name: 'Truck & van lettering',
+    shortDesc: 'A focused company name, logo, and contact message on your commercial vehicle.',
+    categoryLabel: 'VEHICLE WRAPS',
+    heroTitle: 'Truck and van lettering with a clear business message.',
+    heroLead: 'Give the company name, main service, and contact method a focused place on your vehicle. Lettering and selected decals can create a recognizable identity while keeping most of the original paint visible.',
+    heroImage: {
+      src: '/images/karir-hvac-lettering.webp',
+      alt: 'Portfolio image: commercial van lettering for Truck & van lettering',
+    },
+    heroImageCaption: 'Portfolio image: commercial van lettering',
+    overviewParagraphs: [
+      'Commercial lettering is a direct approach to vehicle branding. It can include a logo, company name, concise service description, and selected contact information. The design needs to be readable on the actual panel shape, with contrast against the vehicle color and spacing around door edges and hardware.',
+      'A single van and a fleet require different planning detail. For a fleet, the artwork can share a visual system while adapting to each body style. Existing graphics, paint condition, year, make, model, and vehicle availability should be included in the request.',
+    ],
+    optionsTitle: 'Truck & van lettering options.',
+    options: [
+      { title: 'Door and side-panel lettering', description: 'A concise identity and contact arrangement on selected usable panels.' },
+      { title: 'Rear identification', description: 'A deliberate rear layout with proportions and reading order suited to the back of the vehicle.' },
+      { title: 'Fleet lettering system', description: 'Shared branding adapted for the actual list of trucks and vans.' },
+    ],
+    designParagraphs: [
+      'Choose what should read first: usually the business name or its primary service. Then select the contact method you want people to remember. Small lists and several competing phone numbers can weaken that hierarchy even when the artwork looks tidy on a computer screen.',
+      'The side and rear layouts should be reviewed separately. Doors, windows, handles, panel seams, wheel arches, and body trim affect placement. Current photos are helpful because a generic template may not show additions or differences on the actual vehicle.',
+    ],
+    planningBlocks: [
+      { title: 'Vehicle identification', description: 'Provide year, make, model, body style or wheelbase, current color, and quantity.' },
+      { title: 'Exact content', description: 'Confirm business name, service wording, phone, website, logo, and any vehicle-identification details you need included.' },
+      { title: 'Surface and scheduling', description: 'Describe paint damage, repairs, old graphics, and when the vehicle can be made available for preparation and installation.' },
+    ],
+    whatToSend: [
+      'Vehicle information and photos of both sides and rear.',
+      'Exact wording and logo files.',
+      'Preferred contact method and readable service message.',
+      'Known paint issues and existing graphics.',
+      'Quantity and installation availability.',
+    ],
+    faqTitle: 'Truck & van lettering:\ncommon questions.',
+    faqs: [
+      { question: 'Is lettering a full wrap?', answer: 'No. Lettering and selected decals leave most of the original paint visible. Partial and full wraps use broader printed coverage and are separate options.' },
+      { question: 'Can the rear match the sides?', answer: 'The identity can match while the layout changes to fit the rear panels. We review all requested views in the artwork.' },
+      { question: 'Can you include supplied DOT or vehicle details?', answer: 'Include the exact identifiers and the specifications you need followed. We can review the graphic layout; any required wording or display requirements must be confirmed for your operation.' },
+      { question: 'Can one design work across several vehicles?', answer: 'Yes. Send the fleet list so the layout can be adapted to the actual panel shapes and quantities.' },
+      { question: 'Do old graphics need removal?', answer: 'Tell us what is already installed and what should remain. Removal and cleanup are reviewed as part of the scope.' },
+      { question: 'How do I start without a finished logo file?', answer: 'Send a clear image and the exact text you want. We can identify whether artwork preparation is needed before production.' },
+    ],
+    parentService: { name: 'Vehicle wraps', href: '/services/vehicle-wraps', description: 'Bring a clear, recognizable message to every mile.' },
+    industryLinks: [
+      { label: 'Contractors & service businesses', href: '/industries/contractors-service-businesses' },
+    ],
+    relatedProjects: [
+      {
+        projectId: 'karir-hvac-lettering',
+        label: 'Karir Air Conditioning',
+        subtitle: 'Portfolio image · 2 views',
+        image: { src: '/images/karir-hvac-lettering-thumb.webp', alt: 'Karir Air Conditioning white van with red logo, black lettering, and turquoise service band' },
+      },
+      {
+        projectId: 'godfreys-hvac',
+        label: 'Godfrey’s Air Conditioning',
+        subtitle: 'Portfolio image',
+        image: { src: '/images/godfreys-hvac-thumb.webp', alt: 'Godfrey’s Air Conditioning and Refrigeration white van with blue lettering and yellow contact block' },
+      },
+      {
+        projectId: 'ja-corp-plumbing',
+        label: 'J&A Corp. plumbing lettering',
+        subtitle: 'Portfolio image · 2 views',
+        image: { src: '/images/ja-corp-plumbing-thumb.webp', alt: 'J and A Corp white plumbing van with blue and green service lettering' },
+      },
+    ],
+  },
+];
+
+export const SERVICE_AREAS_DATA: ServiceAreaRecord[] = [
+  {
+    slug: 'new-york-city',
+    path: '/service-area/new-york-city',
+    title: 'Custom Signs & Graphics in New York City | Epic Signs & Graphics',
+    name: 'New York City',
+    subtitle: 'Brooklyn · Manhattan · Queens · The Bronx · Staten Island',
+    eyebrow: 'BROOKLYN · MANHATTAN · QUEENS · THE BRONX · STATEN ISLAND',
+    heroTitle: 'Custom signs and graphics for New York City businesses.',
+    heroLead: 'Brooklyn-based Epic Signs & Graphics serves all five NYC boroughs with storefront signs, channel letters, awnings, window graphics, wraps and large-format print.',
+    cardCopy: 'Brooklyn-based Epic Signs & Graphics serves all five NYC boroughs with storefront signs, channel letters, awnings, window graphics, wraps and large-format print.',
+    introParagraphs: [
+      'A New York City storefront needs to communicate within its actual surroundings. A narrow entrance, a long row of windows, a brick façade, and an interior reception wall each call for a different approach. Epic Signs & Graphics is based in Brooklyn and works on sign, graphic, and print projects across all five boroughs.',
+      'We help organize the business name, service message, and supporting information across the surfaces that customers see. A single sign can start the project, or the main sign, awning, glass, interior logo, and print can be planned together. The scope is reviewed for the address and installation needs rather than assumed from a photograph alone.',
+    ],
+    cards: [
+      { title: 'Storefront signs and channel letters', description: 'Plan a clear primary identity, lighting preferences, and the relationship to the façade.', href: '/services/storefront-signs' },
+      { title: 'Window and door graphics', description: 'Balance advertising, clear glass, privacy, and business information pane by pane.', href: '/services/window-graphics' },
+      { title: 'Commercial vehicles and fleets', description: 'Adapt a readable brand system to vans, trucks, and other business vehicles.', href: '/services/vehicle-wraps' },
+    ],
+    sections: [
+      {
+        title: 'Storefront visibility from the sidewalk to the entrance',
+        paragraphs: [
+          'Start by looking at how customers approach your business. A façade sign helps identify the destination from across the street; a projecting format can add another angle where appropriate; windows can explain the products or services without overloading the main name. Door lettering keeps hours and entry information close to the point where people need it.',
+          'For restaurants, delis, salons, shops, and professional spaces, the goal is a clear hierarchy. The available sign area and the building’s surfaces guide the layout. If you are replacing existing graphics, include their condition and any parts you hope to retain in the brief.',
+        ],
+      },
+      {
+        title: 'Coordinate production with the actual site',
+        paragraphs: [
+          'Installation planning starts with the location, access, and mounting surface. Share property design guidelines, known electrical information, and any restrictions on access. Where approvals or separate work are needed, the responsibilities and scope should be confirmed before production.',
+          'Photos help start the discussion, but they do not establish final production measurements or the suitability of an attachment point. Include a wider view of the building as well as a close view of the sign area. If the work includes windows or an awning, record those elements separately.',
+        ],
+      },
+      {
+        title: 'Business graphics beyond the storefront',
+        paragraphs: [
+          'A recognizable identity can continue onto a service van, a reception wall, a menu, or an event display. We can review commercial vehicle graphics, interior dimensional lettering, wall graphics, and large-format printing alongside the exterior project.',
+          'Different pieces may need different proportions and materials while sharing the same name, colors, and graphic direction. List all planned items and quantities together, and include the opening, rebrand, or event date so the dependencies are clear.',
+        ],
+      },
+    ],
+    briefChecklist: [
+      'Project address or borough and neighborhood.',
+      'Front view, wider building view, and relevant close photos.',
+      'Approximate dimensions with units.',
+      'Existing sign or film removal requirements.',
+      'Property guidelines and requested installation scope.',
+    ],
+    faqs: [
+      { question: 'Do you work outside Brooklyn?', answer: 'Yes. Our service area includes Manhattan, Queens, the Bronx, and Staten Island as well as Brooklyn. Include the address so production, access, and installation requirements can be reviewed.' },
+      { question: 'Can one quote include signs, windows, and print?', answer: 'Yes. List the items, sizes, quantities, and intended use together. The quote can identify the scope for each part of the coordinated project.' },
+    ],
+    otherAreas: [
+      { label: 'Long Island', href: '/service-area/long-island' },
+      { label: 'Central New Jersey', href: '/service-area/central-new-jersey' },
+    ],
+  },
+  {
+    slug: 'long-island',
+    path: '/service-area/long-island',
+    title: 'Custom Signs & Graphics in Long Island | Epic Signs & Graphics',
+    name: 'Long Island',
+    subtitle: 'Nassau County · Suffolk County',
+    eyebrow: 'NASSAU COUNTY · SUFFOLK COUNTY',
+    heroTitle: 'Signs, wraps, and business graphics across Long Island.',
+    heroLead: 'Epic Signs & Graphics serves Nassau and Suffolk County projects with custom signs, awnings, window graphics, vehicle wraps, interior signage and large-format printing.',
+    cardCopy: 'Epic Signs & Graphics serves Nassau and Suffolk County projects with custom signs, awnings, window graphics, vehicle wraps, interior signage and large-format printing.',
+    introParagraphs: [
+      'A business sign on Long Island may need to read from a parking area, a shopping-center approach, or the sidewalk in front of a local storefront. Those settings have different viewing distances and property requirements. Epic Signs & Graphics helps plan sign, wrap, and print projects across Nassau and Suffolk County with the actual location in mind.',
+      'The starting point is the business message and the surface you want to improve. Share the site photos, available dimensions, brand files, and any shopping-center or landlord sign guidelines. We can then review a main sign, window treatment, awning, reception logo, or coordinated package without assuming one format fits every property.',
+    ],
+    cards: [
+      { title: 'Storefront and property identity', description: 'Match the primary message to the approach view and the designated sign area.', href: '/services/storefront-signs' },
+      { title: 'Contractor and service fleets', description: 'Plan consistent commercial graphics for the actual vehicles in the fleet.', href: '/services/vehicle-wraps' },
+      { title: 'Promotional print and displays', description: 'Prepare banners, menus, posters, and boards with the right size and finishing.', href: '/services/large-format-printing' },
+    ],
+    sections: [
+      {
+        title: 'Plan the sign around the customer’s approach',
+        paragraphs: [
+          'Where customers first see the business should guide the primary sign. A distant view calls for a clear name and strong hierarchy. Supporting details can move to an entrance window, door, or interior display so the main identity remains easy to recognize.',
+          'For a shopping-center location, include the designated sign area and property criteria. For an independent storefront, show the full building and the entrance relationship. Lighting, mounting, and existing sign conditions are reviewed for the proposed format.',
+        ],
+      },
+      {
+        title: 'Bring the same identity to vehicles and interiors',
+        paragraphs: [
+          'A service business can connect its storefront or office identity with commercial vehicle graphics. Lettering, partial wraps, and full wrap concepts should use the real vehicle information and a concise message. A fleet list helps organize different body styles and quantities.',
+          'Inside the business, a reception logo, dimensional lettering, or printed wall graphic can reinforce the same direction. Send interior photos and wall dimensions so the material, scale, and installation method suit the space.',
+        ],
+      },
+      {
+        title: 'Print and display planning for promotions and events',
+        paragraphs: [
+          'Banners, posters, menus, rigid signs, and event backdrops need final sizes and display information. Tell us whether the pieces will be inside or outdoors and whether you already have frames, stands, or hanging hardware. The finishing should work with that setup.',
+          'If several locations or events use the same identity, list every version and quantity. We can review which layouts can share artwork and which need a different arrangement. Pickup, delivery, and installation are confirmed according to the actual project scope.',
+        ],
+      },
+    ],
+    briefChecklist: [
+      'Town, ZIP code, or full project address.',
+      'Building and approach photos, plus property sign guidelines.',
+      'Dimensions for the sign area, windows, or interior wall.',
+      'Vehicle list and current photos for wrap inquiries.',
+      'Requested delivery, pickup, or installation arrangement.',
+    ],
+    faqs: [
+      { question: 'Do you serve both Nassau and Suffolk County?', answer: 'We review projects across Nassau and Suffolk County. Include your location and needed scope so availability, delivery, and installation can be confirmed with the quote.' },
+      { question: 'Can you help with a shopping-center sign package?', answer: 'Send the property’s design criteria, the assigned sign area, and your branding. We can review the layout and production choices within those project requirements.' },
+    ],
+    otherAreas: [
+      { label: 'New York City', href: '/service-area/new-york-city' },
+      { label: 'Central New Jersey', href: '/service-area/central-new-jersey' },
+    ],
+  },
+  {
+    slug: 'central-new-jersey',
+    path: '/service-area/central-new-jersey',
+    title: 'Custom Signs & Graphics in Central New Jersey | Epic Signs & Graphics',
+    name: 'Central New Jersey',
+    subtitle: 'Woodbridge · Fords · Surrounding communities',
+    eyebrow: 'WOODBRIDGE · FORDS · SURROUNDING COMMUNITIES',
+    heroTitle: 'Custom signs and commercial graphics for Central New Jersey.',
+    heroLead: 'Epic Signs & Graphics serves Central NJ projects, including Woodbridge and Fords, with storefront signs, awnings, vehicle wraps, window graphics and print.',
+    cardCopy: 'Epic Signs & Graphics serves Central NJ projects, including Woodbridge and Fords, with storefront signs, awnings, vehicle wraps, window graphics and print.',
+    introParagraphs: [
+      'Epic Signs & Graphics reviews sign and graphic projects in Central New Jersey, including Woodbridge, Fords, and surrounding communities. From a storefront refresh to a contractor van or a set of event displays, the work begins with the location, intended use, and details of the finished piece.',
+      'Our shop is based in Brooklyn. We coordinate production and the agreed delivery or installation scope for the actual project location. Include the address and what work you need so the quote can distinguish the physical product from design, existing graphic removal, and any on-site work.',
+    ],
+    cards: [
+      { title: 'Awnings and entrance refreshes', description: 'Review new construction or recovery, cover direction, and the information on each face.', href: '/services/awnings' },
+      { title: 'Commercial van and truck graphics', description: 'Choose coverage and organize the identity around the actual vehicle panels.', href: '/services/vehicle-wraps' },
+      { title: 'Interior branding and business print', description: 'Coordinate reception graphics, menus, boards, and other customer-facing pieces.', href: '/services/interior-signage' },
+    ],
+    sections: [
+      {
+        title: 'A coordinated storefront package for a new or existing business',
+        paragraphs: [
+          'A main sign, an awning, and window graphics can share one identity while doing different jobs. The main sign identifies the business; the glass can communicate selected services or products; the door can keep hours and contact details easy to find.',
+          'Send the façade and entrance photos, approximate dimensions, and any property requirements. A replacement sign may be able to use parts of an existing installation, but the structure and condition need review. New lettering on an old surface and a complete new sign are different scopes.',
+        ],
+      },
+      {
+        title: 'Commercial vehicle graphics for local service work',
+        paragraphs: [
+          'Contractor and service vehicles benefit from a readable company name, primary service, and contact method. Full wraps, partial coverage, and lettering can be compared around the vehicle’s shape, paint color, and budget direction.',
+          'For several vehicles, provide a year, make, model, and body-style list along with current photos. The layout can share brand elements while adapting to different doors, wheelbases, and rear panels. Vehicle availability should be included when discussing installation scheduling.',
+        ],
+      },
+      {
+        title: 'Resolve location and handoff details early',
+        paragraphs: [
+          'Local property and project conditions influence the work. Include landlord requirements, access information, mounting surfaces, and any known electrical needs. Site-specific approval or separate-work responsibilities should be confirmed as part of planning.',
+          'For print and other production-only pieces, specify the finished dimensions, quantity, use, and requested pickup or delivery arrangement. If you need several items for an opening or event, send the complete list and date together so the production plan can account for the whole package.',
+        ],
+      },
+    ],
+    briefChecklist: [
+      'Full project address, town, or ZIP code.',
+      'Photos and approximate dimensions of the surface or vehicle.',
+      'Exact branding, wording, and needed quantity.',
+      'Existing materials to remove or retain.',
+      'Required date and on-site versus production-only scope.',
+    ],
+    faqs: [
+      { question: 'Do you have a New Jersey storefront?', answer: 'Epic is based in Brooklyn and serves Central New Jersey projects. This service-area page does not represent a separate New Jersey shop location.' },
+      { question: 'Can I request a quote before final measurements?', answer: 'Yes. Send photos and approximate dimensions, clearly marked as estimates. Final dimensions, access, and the agreed scope are confirmed before production.' },
+    ],
+    otherAreas: [
+      { label: 'New York City', href: '/service-area/new-york-city' },
+      { label: 'Long Island', href: '/service-area/long-island' },
+    ],
+  },
+];

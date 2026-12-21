@@ -1,0 +1,386 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-epic-navy: #071D3D;
+  --color-epic-blue: #0C65B5;
+  --color-epic-blue-hover: #095294;
+  --color-epic-body: #52677B;
+  --color-epic-band: #EEF5F9;
+  --color-epic-rule: #D6E0E8;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    color: #071D3D;
+    background-color: #FFFFFF;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 3px solid #079ECF;
+    outline-offset: 3px;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    z-index: 100;
+    background: #071D3D;
+    color: #FFFFFF;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 4px;
+  }
+
+  .skip-link:focus {
+    left: 16px;
+  }
+}
+
+.epic-container {
+  width: min(90%, 1340px);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.epic-band-outer {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Cinematic Billboard Hero Architecture — Desktop & Mobile */
+.billboard-hero {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 91.1%);
+  margin-bottom: -3.8vw;
+}
+
+.billboard-wrap {
+  min-height: clamp(560px, 50vw, 840px);
+  padding: clamp(48px, 5.2vw, 96px) 0 clamp(88px, 7.8vw, 146px);
+}
+
+.billboard-reel,
+.billboard-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.billboard-reel {
+  background: #03162E;
+  overflow: hidden;
+}
+
+.billboard-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 34%;
+}
+
+.billboard-video {
+  opacity: 0;
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.billboard-video.is-ready {
+  opacity: 1;
+}
+
+.billboard-shade {
+  background:
+    linear-gradient(90deg, rgba(1, 15, 34, 0.98), rgba(2, 19, 42, 0.86) 27%, rgba(3, 20, 43, 0.58) 43%, rgba(3, 20, 43, 0.06) 69%),
+    linear-gradient(0deg, rgba(3, 22, 46, 0.6), transparent 35%);
+}
+
+@media (min-width: 791px) {
+  .billboard-reel {
+    left: 23%;
+  }
+  .billboard-shade {
+    background:
+      linear-gradient(90deg, #03162E 0%, #03162E 23%, rgba(2, 18, 39, 0.91) 30%, rgba(3, 20, 43, 0.66) 42%, rgba(3, 20, 43, 0.05) 64%),
+      linear-gradient(0deg, rgba(3, 22, 46, 0.6), transparent 35%);
+  }
+  .billboard-media {
+    object-position: 56% 32%;
+  }
+}
+
+@media (min-width: 1051px) and (max-aspect-ratio: 5/1) and (min-aspect-ratio: 17/10) {
+  .billboard-wrap {
+    min-height: calc(100svh - 132px);
+    padding: 4vh 0 9vh;
+  }
+}
+
+@media (max-width: 790px) {
+  .billboard-hero {
+    margin-bottom: 0;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 97%);
+  }
+  .billboard-reel {
+    inset: 0;
+    height: 100%;
+  }
+  .billboard-media {
+    object-fit: cover;
+    object-position: 54% 24%;
+  }
+  .billboard-shade {
+    inset: 0;
+    height: 100%;
+    background: linear-gradient(
+      180deg,
+      rgba(3, 22, 46, 0.20) 0%,
+      rgba(3, 22, 46, 0.35) 25%,
+      rgba(3, 22, 46, 0.72) 55%,
+      rgba(3, 22, 46, 0.90) 85%,
+      rgba(3, 22, 46, 0.96) 100%
+    );
+  }
+  .billboard-wrap {
+    min-height: clamp(540px, 118vw, 680px);
+    padding: clamp(180px, 42vw, 270px) 0 60px;
+    align-items: flex-end;
+  }
+}
+
+/* ============================================================================
+   Scroll-Triggered Bidirectional Motion System
+   Content remains visible (opacity: 1) unless JS initializes [data-scroll-state].
+   ============================================================================ */
+:root {
+  --scroll-enter-opacity: 0.35;
+  --scroll-enter-y: 20px;
+  --scroll-enter-duration: 550ms;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --scroll-enter-opacity: 0.45;
+    --scroll-enter-y: 12px;
+    --scroll-enter-duration: 380ms;
+  }
+}
+
+html[data-motion="on"] [data-scroll-state="pending-bottom"] {
+  opacity: var(--scroll-enter-opacity);
+  transform: translate3d(0, var(--scroll-enter-y), 0);
+  transition: none;
+}
+
+html[data-motion="on"] [data-scroll-state="pending-top"] {
+  opacity: var(--scroll-enter-opacity);
+  transform: translate3d(0, calc(var(--scroll-enter-y) * -1), 0);
+  transition: none;
+}
+
+html[data-motion="on"] .motion-slide-right > [data-scroll-state="pending-bottom"],
+html[data-motion="on"] .motion-slide-right > [data-scroll-state="pending-top"] {
+  opacity: var(--scroll-enter-opacity);
+  transform: translate3d(18px, 0, 0);
+  transition: none;
+}
+
+html[data-motion="on"] [data-scroll-state="entered"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity var(--scroll-enter-duration) cubic-bezier(0.22, 1, 0.36, 1) var(--scroll-delay, 0ms),
+    transform var(--scroll-enter-duration) cubic-bezier(0.22, 1, 0.36, 1) var(--scroll-delay, 0ms);
+}
+
+html[data-motion="on"] [data-scroll-state="entered"][data-scroll-reverse="true"] {
+  transition:
+    opacity 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-motion="on"] [data-scroll-state="exiting-top"] {
+  opacity: 0.65;
+  transform: translate3d(0, -8px, 0);
+  transition:
+    opacity 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-motion="on"] [data-scroll-state="exiting-bottom"] {
+  opacity: 0.65;
+  transform: translate3d(0, 8px, 0);
+  transition:
+    opacity 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle 1.035 -> 1 scale-in + fade for portfolio media containers */
+html[data-motion="on"] [data-scroll-state="pending-bottom"] .motion-media-scale,
+html[data-motion="on"] [data-scroll-state="pending-top"] .motion-media-scale {
+  opacity: 0.45;
+  transform: scale(1.035);
+  transition: none;
+}
+
+html[data-motion="on"] [data-scroll-state="entered"] .motion-media-scale {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity var(--scroll-enter-duration) cubic-bezier(0.22, 1, 0.36, 1) var(--scroll-delay, 0ms),
+    transform var(--scroll-enter-duration) cubic-bezier(0.22, 1, 0.36, 1) var(--scroll-delay, 0ms);
+}
+
+html[data-motion="on"] [data-scroll-state="entered"][data-scroll-reverse="true"] .motion-media-scale {
+  transition:
+    opacity 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-motion="on"] [data-scroll-state="exiting-top"] .motion-media-scale,
+html[data-motion="on"] [data-scroll-state="exiting-bottom"] .motion-media-scale {
+  opacity: 0.85;
+  transform: scale(1);
+  transition: opacity 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hero mount text entrance — runs once on load while video plays behind */
+@keyframes heroEnterUp {
+  0% {
+    opacity: 0.65;
+    transform: translate3d(0, 16px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-enter {
+  opacity: 0.65;
+  transform: translate3d(0, 16px, 0);
+  animation: heroEnterUp 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-enter-d1 { animation-delay: 0ms; }
+.hero-enter-d2 { animation-delay: 80ms; }
+.hero-enter-d3 { animation-delay: 160ms; }
+.hero-enter-d4 { animation-delay: 240ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  html[data-motion="on"] [data-scroll-state],
+  html[data-motion="on"] .motion-media-scale,
+  .hero-enter {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
+/* Premium desktop/pointer micro-interactions */
+.motion-nav-link {
+  position: relative;
+}
+
+.motion-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background-color: #0C65B5;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.motion-nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .motion-nav-link:hover::after,
+  .motion-nav-link:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .motion-btn-primary {
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .motion-btn-primary:hover {
+    transform: translateY(-2px);
+  }
+
+  .motion-btn-primary svg {
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .motion-btn-primary:hover svg {
+    transform: translate(2px, -2px);
+  }
+
+  .motion-btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .motion-link-arrow svg {
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .motion-link-arrow:hover svg {
+    transform: translate(2px, -2px);
+  }
+
+  .motion-card img {
+    transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .motion-card:hover img {
+    transform: scale(1.04);
+  }
+
+  .motion-service-row {
+    transition:
+      color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .motion-service-row svg {
+    transition:
+      color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .motion-service-row:hover svg {
+    transform: translate(3px, -3px);
+  }
+}

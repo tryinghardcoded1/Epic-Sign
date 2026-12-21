@@ -1,0 +1,196 @@
+{
+  "entities": {
+    "PortfolioMedia": {
+      "title": "PortfolioMedia",
+      "description": "Metadata for an authentic portfolio image stored in Firebase Storage.",
+      "type": "object",
+      "properties": {
+        "mediaId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Document ID matching the sanitized reference key."
+        },
+        "referenceSrc": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "description": "Logical site reference path (e.g. /images/flatlands-bakery-photo.webp)."
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Portfolio project identifier."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Human-readable project title."
+        },
+        "storagePath": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "Object path inside Firebase Storage."
+        },
+        "downloadUrl": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 1000,
+          "pattern": "^https://",
+          "description": "Public HTTPS download URL returned by Firebase Storage."
+        },
+        "contentType": {
+          "type": "string",
+          "enum": ["image/webp", "image/jpeg", "image/png"],
+          "description": "Verified image MIME type."
+        },
+        "sizeBytes": {
+          "type": "number",
+          "description": "File size in bytes."
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Controls public visibility on the Our Work page."
+        },
+        "uploadedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the administrator who uploaded this asset."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "mediaId",
+        "referenceSrc",
+        "projectId",
+        "title",
+        "storagePath",
+        "downloadUrl",
+        "contentType",
+        "sizeBytes",
+        "isPublic",
+        "uploadedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HeroMedia": {
+      "title": "HeroMedia",
+      "description": "Active cinematic hero background video stored in Firebase Storage.",
+      "type": "object",
+      "properties": {
+        "slotId": {
+          "type": "string",
+          "enum": ["primary-reel"],
+          "description": "Fixed hero media slot identifier."
+        },
+        "storagePath": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "Object path inside Firebase Storage."
+        },
+        "downloadUrl": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 1000,
+          "pattern": "^https://",
+          "description": "Public HTTPS video URL returned by Firebase Storage."
+        },
+        "mimeType": {
+          "type": "string",
+          "enum": ["video/mp4", "video/webm"],
+          "description": "Supported HTML5 video MIME type."
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Original display name of the uploaded video."
+        },
+        "sizeBytes": {
+          "type": "number",
+          "description": "Video size in bytes."
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Controls public visibility on the homepage hero."
+        },
+        "uploadedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the administrator who uploaded this video."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "slotId",
+        "storagePath",
+        "downloadUrl",
+        "mimeType",
+        "fileName",
+        "sizeBytes",
+        "isPublic",
+        "uploadedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted admin allowlist entry managed outside client writes.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "active": {
+          "type": "boolean"
+        }
+      },
+      "required": ["uid", "active"]
+    }
+  },
+  "firestore": {
+    "/portfolioMedia/{mediaId}": {
+      "schema": { "$ref": "#/entities/PortfolioMedia" },
+      "description": "Public catalog of portfolio images backed by Firebase Storage URLs; admin-only writes."
+    },
+    "/heroMedia/{slotId}": {
+      "schema": { "$ref": "#/entities/HeroMedia" },
+      "description": "Homepage cinematic hero video record backed by Firebase Storage; admin-only writes."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted administrator lookup table. Client writes strictly forbidden."
+    }
+  }
+}

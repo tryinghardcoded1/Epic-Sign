@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 304 176" fill="none" role="img" aria-label="Epic Signs &amp; Graphics">
+  <title>Epic Signs &amp; Graphics</title>
+  <!-- Clean geometric E-S monogram matching reference brand mark -->
+  <path
+    d="M112 16H192C200.837 16 208 23.163 208 32V42H192V32H112V48H182C190.837 48 198 55.163 198 64V80C198 88.837 190.837 96 182 96H112C103.163 96 96 88.837 96 80V70H112V80H182V64H112C103.163 64 96 56.837 96 48V32C96 23.163 103.163 16 112 16Z"
+    fill="#0C65B5"
+  />
+  <rect x="130" y="34" width="44" height="10" rx="2" fill="#071D3D" />
+  <rect x="130" y="68" width="44" height="10" rx="2" fill="#071D3D" />
+  <text x="152" y="136" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="31" letter-spacing="3" fill="#071D3D">EPIC SIGNS</text>
+  <text x="152" y="160" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="14" letter-spacing="3.5" fill="#0C65B5">&amp; GRAPHICS</text>
+</svg>

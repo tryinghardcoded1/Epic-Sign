@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none" role="img" aria-label="Planning illustration for Frosted window film">
+  <rect width="640" height="420" fill="#EEF5F9"/>
+  <!-- Wall frame -->
+  <rect x="70" y="54" width="500" height="312" fill="#FFFFFF" stroke="#071D3D" stroke-width="3"/>
+  <!-- Mullions -->
+  <rect x="86" y="70" width="150" height="280" fill="#DCE9F5" stroke="#071D3D" stroke-width="2"/>
+  <rect x="245" y="70" width="150" height="280" fill="#DCE9F5" stroke="#071D3D" stroke-width="2"/>
+  <rect x="404" y="70" width="150" height="280" fill="#DCE9F5" stroke="#071D3D" stroke-width="2"/>
+  <!-- Frosted privacy band across center -->
+  <rect x="87" y="156" width="148" height="122" fill="#F8FBFE" fill-opacity="0.88" stroke="#0C65B5" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <rect x="246" y="156" width="148" height="122" fill="#F8FBFE" fill-opacity="0.88" stroke="#0C65B5" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <rect x="405" y="156" width="148" height="122" fill="#F8FBFE" fill-opacity="0.88" stroke="#0C65B5" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <!-- Cutout logo mark on middle pane -->
+  <rect x="285" y="196" width="70" height="42" rx="4" fill="#DCE9F5" stroke="#0C65B5" stroke-width="1.5"/>
+  <text x="320" y="222" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#071D3D">LOGO</text>
+  <!-- Door handle -->
+  <rect x="419" y="205" width="7" height="36" rx="2" fill="#071D3D"/>
+  <!-- Labels -->
+  <text x="161" y="114" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#52677B">CLEAR GLASS</text>
+  <text x="161" y="221" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#0C65B5">FROSTED BAND</text>
+  <text x="479" y="318" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#52677B">DOOR PANE</text>
+  <!-- Dimension callouts -->
+  <line x1="86" y1="382" x2="236" y2="382" stroke="#071D3D" stroke-width="1.5"/>
+  <line x1="86" y1="376" x2="86" y2="388" stroke="#071D3D" stroke-width="1.5"/>
+  <line x1="236" y1="376" x2="236" y2="388" stroke="#071D3D" stroke-width="1.5"/>
+  <text x="161" y="399" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#071D3D">Pane A width</text>
+  <line x1="582" y1="156" x2="582" y2="278" stroke="#0C65B5" stroke-width="1.5"/>
+  <line x1="576" y1="156" x2="588" y2="156" stroke="#0C65B5" stroke-width="1.5"/>
+  <line x1="576" y1="278" x2="588" y2="278" stroke="#0C65B5" stroke-width="1.5"/>
+  <text x="598" y="221" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#0C65B5" transform="rotate(90 598 221)" text-anchor="middle">Band height</text>
+</svg>

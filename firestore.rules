@@ -1,0 +1,152 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedEmail() && request.auth.token.email == 'cerezvincent24@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedEmail() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isSafeHttpsUrl(url) {
+      return url is string && url.size() >= 8 && url.size() <= 1000 && url.matches('^https://.*');
+    }
+
+    // --- Validation Blueprints ---
+    function isValidPortfolioMedia(data, docId) {
+      return data.keys().hasAll([
+          'mediaId', 'referenceSrc', 'projectId', 'title', 'storagePath',
+          'downloadUrl', 'contentType', 'sizeBytes', 'isPublic',
+          'uploadedBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'mediaId', 'referenceSrc', 'projectId', 'title', 'storagePath',
+          'downloadUrl', 'contentType', 'sizeBytes', 'isPublic',
+          'uploadedBy', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.mediaId)
+        && data.mediaId == docId
+        && data.referenceSrc is string && data.referenceSrc.size() >= 1 && data.referenceSrc.size() <= 240
+        && isValidId(data.projectId)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.storagePath is string && data.storagePath.size() >= 1 && data.storagePath.size() <= 300
+        && isSafeHttpsUrl(data.downloadUrl)
+        && data.contentType in ['image/webp', 'image/jpeg', 'image/png']
+        && data.sizeBytes is number && data.sizeBytes > 0 && data.sizeBytes <= 20971520
+        && data.isPublic is bool
+        && data.uploadedBy is string && data.uploadedBy == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidHeroMedia(data, docId) {
+      return data.keys().hasAll([
+          'slotId', 'storagePath', 'downloadUrl', 'mimeType', 'fileName',
+          'sizeBytes', 'isPublic', 'uploadedBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'slotId', 'storagePath', 'downloadUrl', 'mimeType', 'fileName',
+          'sizeBytes', 'isPublic', 'uploadedBy', 'createdAt', 'updatedAt'
+        ])
+        && docId == 'primary-reel'
+        && data.slotId == 'primary-reel'
+        && data.storagePath is string && data.storagePath.size() >= 1 && data.storagePath.size() <= 300
+        && isSafeHttpsUrl(data.downloadUrl)
+        && data.mimeType in ['video/mp4', 'video/webm']
+        && data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 200
+        && data.sizeBytes is number && data.sizeBytes > 0 && data.sizeBytes <= 104857600
+        && data.isPublic is bool
+        && data.uploadedBy is string && data.uploadedBy == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection: /admins/{userId} ---
+    // Read-only for own record; never writable from client SDKs.
+    match /admins/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+      allow list, create, update, delete: if false;
+    }
+
+    // --- Collection: /portfolioMedia/{mediaId} ---
+    // Public read restricted strictly to public catalog records (no PII).
+    // All writes restricted to verified administrators with strict schema + timestamp integrity.
+    match /portfolioMedia/{mediaId} {
+      allow get: if isValidId(mediaId) && (existing().isPublic == true || isAdmin());
+      allow list: if existing().isPublic == true || isAdmin();
+
+      allow create: if isAdmin()
+        && isValidId(mediaId)
+        && isValidPortfolioMedia(incoming(), mediaId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && isValidId(mediaId)
+        && isValidPortfolioMedia(incoming(), mediaId)
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'storagePath', 'downloadUrl', 'contentType', 'sizeBytes',
+          'title', 'isPublic', 'uploadedBy', 'updatedAt'
+        ]);
+
+      allow delete: if isAdmin() && isValidId(mediaId);
+    }
+
+    // --- Collection: /heroMedia/{slotId} ---
+    // Public read for the active homepage hero reel; admin-only writes.
+    match /heroMedia/{slotId} {
+      allow get: if isValidId(slotId) && (existing().isPublic == true || isAdmin());
+      allow list: if existing().isPublic == true || isAdmin();
+
+      allow create: if isAdmin()
+        && isValidId(slotId)
+        && isValidHeroMedia(incoming(), slotId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && isValidId(slotId)
+        && isValidHeroMedia(incoming(), slotId)
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'storagePath', 'downloadUrl', 'mimeType', 'fileName',
+          'sizeBytes', 'isPublic', 'uploadedBy', 'updatedAt'
+        ]);
+
+      allow delete: if isAdmin() && isValidId(slotId);
+    }
+  }
+}
