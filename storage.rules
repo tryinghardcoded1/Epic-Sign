@@ -13,18 +13,22 @@ service firebase.storage {
 
     match /portfolio/{projectId}/{fileName} {
       allow read: if true;
-      allow write: if isAdmin()
+      allow create, update: if isAdmin()
+        && request.resource != null
         && request.resource.size > 0
         && request.resource.size <= 20 * 1024 * 1024
         && request.resource.contentType.matches('image/(webp|jpeg|png)');
+      allow delete: if isAdmin();
     }
 
     match /hero/{fileName} {
       allow read: if true;
-      allow write: if isAdmin()
+      allow create, update: if isAdmin()
+        && request.resource != null
         && request.resource.size > 0
         && request.resource.size <= 100 * 1024 * 1024
         && request.resource.contentType.matches('video/(mp4|webm)');
+      allow delete: if isAdmin();
     }
 
     match /{allPaths=**} {

@@ -102,7 +102,7 @@ service cloud.firestore {
     // Public read restricted strictly to public catalog records (no PII).
     // All writes restricted to verified administrators with strict schema + timestamp integrity.
     match /portfolioMedia/{mediaId} {
-      allow get: if isValidId(mediaId) && (existing().isPublic == true || isAdmin());
+      allow get: if isValidId(mediaId) && (resource == null || existing().isPublic == true || isAdmin());
       allow list: if existing().isPublic == true || isAdmin();
 
       allow create: if isAdmin()
@@ -127,7 +127,7 @@ service cloud.firestore {
     // --- Collection: /heroMedia/{slotId} ---
     // Public read for the active homepage hero reel; admin-only writes.
     match /heroMedia/{slotId} {
-      allow get: if isValidId(slotId) && (existing().isPublic == true || isAdmin());
+      allow get: if isValidId(slotId) && (resource == null || existing().isPublic == true || isAdmin());
       allow list: if existing().isPublic == true || isAdmin();
 
       allow create: if isAdmin()

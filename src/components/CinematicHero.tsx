@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, Pause, Play } from 'lucide-react';
 import { HERO_MEDIA_CONFIG, resolveHeroMediaMode } from '../data/heroMedia';
 import {
@@ -13,6 +13,7 @@ export function CinematicHero() {
   const [cloudVideo, setCloudVideo] = useState<CloudHeroMediaRecord | null>(() =>
     getActiveCloudHeroVideo(),
   );
+  const [sourceIndex, setSourceIndex] = useState(0);
   const [videoFailed, setVideoFailed] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
   const [isAutoplayBlocked, setIsAutoplayBlocked] = useState(false);
@@ -37,6 +38,7 @@ export function CinematicHero() {
       const next = getActiveCloudHeroVideo();
       setCloudVideo(next);
       if (next) {
+        setSourceIndex(0);
         setVideoFailed(false);
         setVideoReady(false);
         setIsAutoplayBlocked(false);
@@ -45,12 +47,16 @@ export function CinematicHero() {
     return unsub;
   }, []);
 
-  const effectiveVideoSources = cloudVideo
-    ? [{ src: cloudVideo.downloadUrl, type: cloudVideo.mimeType }, ...videoSources]
-    : videoSources;
+  const effectiveVideoSources = useMemo(() => {
+    if (!cloudVideo) return videoSources;
+    const deduped = videoSources.filter((s) => s.src !== cloudVideo.downloadUrl);
+    return [{ src: cloudVideo.downloadUrl, type: cloudVideo.mimeType }, ...deduped];
+  }, [cloudVideo, videoSources]);
 
+  const activeSource = effectiveVideoSources[sourceIndex] || effectiveVideoSources[0];
+  const activeSrc = activeSource?.src || '';
   const mediaMode = resolveHeroMediaMode(effectiveVideoSources, videoFailed);
-  const showVideo = mediaMode === 'video';
+  const showVideo = mediaMode === 'video' && Boolean(activeSrc);
 
   const attemptPlay = useCallback((el: HTMLVideoElement) => {
     el.muted = true;
@@ -152,7 +158,17 @@ export function CinematicHero() {
       document.removeEventListener('visibilitychange', onVisibilityChange);
       observer?.disconnect();
     };
-  }, [showVideo, cloudVideo?.downloadUrl, syncPlayback]);
+  }, [showVideo, activeSrc, syncPlayback]);
+
+  const handleVideoError = () => {
+    if (sourceIndex + 1 < effectiveVideoSources.length) {
+      setSourceIndex((idx) => idx + 1);
+      setVideoReady(false);
+      return;
+    }
+    setVideoFailed(true);
+    setVideoReady(false);
+  };
 
   const handleTogglePlayback = () => {
     const el = videoRef.current;
@@ -197,9 +213,11 @@ export function CinematicHero() {
 
         {showVideo && (
           <video
-            key={cloudVideo?.downloadUrl || effectiveVideoSources[0]?.src || 'hero-video'}
+            key={activeSrc}
             ref={videoRef}
             id="heroFilm"
+            src={activeSrc}
+            poster={videoPoster}
             autoPlay={!isPaused}
             muted
             loop
@@ -209,8 +227,13 @@ export function CinematicHero() {
             tabIndex={-1}
             {...({ 'webkit-playsinline': 'true' } as Record<string, string>)}
             onLoadedData={() => {
-              if (!isPaused && !isAutoplayBlocked && videoRef.current && !videoRef.current.paused) {
-                setVideoReady(true);
+              const el = videoRef.current;
+              if (!el) return;
+              if (!manualPausedRef.current && !reducedMotionRef.current && !isAutoplayBlocked) {
+                attemptPlay(el);
+                if (!el.paused) {
+                  setVideoReady(true);
+                }
               }
             }}
             onPlaying={() => {
@@ -222,18 +245,16 @@ export function CinematicHero() {
                 setVideoReady(true);
               }
             }}
-            onError={() => {
-              setVideoFailed(true);
-              setVideoReady(false);
+            onTimeUpdate={() => {
+              if (!videoReady && videoRef.current && !videoRef.current.paused) {
+                setVideoReady(true);
+              }
             }}
+            onError={handleVideoError}
             className={`billboard-media billboard-video block w-full h-full object-cover ${
               videoReady ? 'is-ready' : ''
             }`}
-          >
-            {effectiveVideoSources.map((source) => (
-              <source key={source.src} src={source.src} type={source.type} />
-            ))}
-          </video>
+          />
         )}
       </div>
 

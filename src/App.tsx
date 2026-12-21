@@ -33,7 +33,7 @@ import { PRODUCTS_DATA, SERVICE_AREAS_DATA } from './data/productsAndAreasData';
 import { INDUSTRIES_DATA } from './data/industriesData';
 import { CASE_STUDIES, GUIDES } from './data/caseStudiesAndGuidesData';
 import { testConnection } from './lib/firebase';
-import { loadPublicCloudMedia } from './lib/mediaStorage';
+import { loadPublicCloudMedia, useMediaVersion } from './lib/mediaStorage';
 import { useScrollReveal } from './utils/useScrollReveal';
 
 class AppErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
@@ -73,6 +73,7 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, { hasError: bo
 
 function RouteView() {
   const { pathname } = useRouter();
+  useMediaVersion();
   useScrollReveal(pathname);
 
   if (pathname === '/') return <HomePage />;

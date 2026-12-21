@@ -1,8 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import type { User } from 'firebase/auth';
 import {
+  AlertCircle,
   CheckCircle2,
+  CloudUpload,
   Film,
   Image as ImageIcon,
+  LogIn,
+  LogOut,
   Search,
   Upload,
 } from 'lucide-react';
@@ -10,16 +15,26 @@ import {
   getActiveCloudHeroVideo,
   getSyncedPortfolioMediaMap,
   loadPublicCloudMedia,
+  signInMediaAdmin,
+  signOutMediaAdmin,
+  subscribeMediaAuth,
   subscribeMediaUpdates,
-  uploadLocalHeroVideo,
-  uploadLocalPortfolioImage,
+  syncAllBundledMediaToFirebase,
+  uploadHeroVideoToFirebase,
+  uploadPortfolioImageToFirebase,
   type CloudHeroMediaRecord,
   type CloudPortfolioMediaRecord,
 } from '../lib/mediaStorage';
+import { HERO_MEDIA_CONFIG } from '../data/heroMedia';
 import { PORTFOLIO_PROJECTS } from '../data/portfolioData';
 import { resolveAsset } from '../data/assets';
 
 export function CloudMediaManager() {
+  const [authReady, setAuthReady] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [authError, setAuthError] = useState('');
+
   const [heroVideo, setHeroVideo] = useState<CloudHeroMediaRecord | null>(() =>
     getActiveCloudHeroVideo(),
   );
@@ -29,6 +44,12 @@ export function CloudMediaManager() {
 
   const [syncMessage, setSyncMessage] = useState('');
   const [syncError, setSyncError] = useState('');
+  const [bulkSyncing, setBulkSyncing] = useState(false);
+  const [bulkProgress, setBulkProgress] = useState<{
+    completed: number;
+    total: number;
+    label: string;
+  } | null>(null);
 
   const [uploadingVideo, setUploadingVideo] = useState(false);
   const [videoPct, setVideoPct] = useState(0);
@@ -40,12 +61,20 @@ export function CloudMediaManager() {
   const [replacingId, setReplacingId] = useState<string | null>(null);
 
   useEffect(() => {
+    const unsubAuth = subscribeMediaAuth((state) => {
+      setAuthReady(state.ready);
+      setUser(state.user);
+      setIsAdmin(state.isAdmin);
+    });
     const unsubMedia = subscribeMediaUpdates(() => {
       setHeroVideo(getActiveCloudHeroVideo());
       setSyncedMap({ ...getSyncedPortfolioMediaMap() });
     });
-    void loadPublicCloudMedia();
-    return unsubMedia;
+    void loadPublicCloudMedia(true);
+    return () => {
+      unsubAuth();
+      unsubMedia();
+    };
   }, []);
 
   const updatedProjectCount = useMemo(() => {
@@ -63,18 +92,59 @@ export function CloudMediaManager() {
     );
   }, [filterQuery]);
 
-  async function handleReplaceProjectImage(projectId: string, title: string, refSrc: string, file: File) {
+  async function handleSignIn() {
+    setAuthError('');
+    try {
+      await signInMediaAdmin();
+    } catch (err) {
+      setAuthError(err instanceof Error ? err.message : 'Google sign-in was cancelled or blocked.');
+    }
+  }
+
+  async function handleSignOut() {
+    setAuthError('');
+    await signOutMediaAdmin();
+  }
+
+  async function handleSyncAllToFirebase() {
+    if (bulkSyncing) return;
+    setBulkSyncing(true);
+    setSyncError('');
+    setSyncMessage('');
+    setBulkProgress(null);
+    try {
+      const result = await syncAllBundledMediaToFirebase((info) => setBulkProgress(info));
+      if (!result.uploadedHero && result.uploadedImages === 0) {
+        setSyncMessage('All hero video and portfolio images are already saved in Firebase.');
+      } else {
+        setSyncMessage(
+          `Saved ${result.uploadedHero ? 'hero video and ' : ''}${result.uploadedImages} portfolio image${result.uploadedImages === 1 ? '' : 's'} to Firebase Storage & Firestore.`,
+        );
+      }
+    } catch (err) {
+      setSyncError(err instanceof Error ? err.message : 'Could not sync media to Firebase.');
+    } finally {
+      setBulkSyncing(false);
+    }
+  }
+
+  async function handleReplaceProjectImage(
+    projectId: string,
+    title: string,
+    refSrc: string,
+    file: File,
+  ) {
     setReplacingId(projectId);
     setSyncError('');
     setSyncMessage('');
     try {
-      await uploadLocalPortfolioImage({
+      await uploadPortfolioImageToFirebase({
         referenceSrc: refSrc,
         projectId,
         title,
         file,
       });
-      setSyncMessage(`Updated "${title}".`);
+      setSyncMessage(`Saved "${title}" to Firebase Storage & Firestore.`);
     } catch (err) {
       setSyncError(err instanceof Error ? err.message : `Could not upload image for ${title}.`);
     } finally {
@@ -89,8 +159,8 @@ export function CloudMediaManager() {
     setVideoError('');
     setVideoMessage('');
     try {
-      await uploadLocalHeroVideo(file, (pct) => setVideoPct(pct));
-      setVideoMessage('Hero video uploaded and live on the homepage.');
+      await uploadHeroVideoToFirebase(file, (pct) => setVideoPct(pct));
+      setVideoMessage('Hero video saved to Firebase Storage and live on the homepage.');
     } catch (err) {
       setVideoError(err instanceof Error ? err.message : 'Video upload failed.');
     } finally {
@@ -99,19 +169,96 @@ export function CloudMediaManager() {
     }
   }
 
+  const activePreviewVideoSrc = heroVideo?.downloadUrl || HERO_MEDIA_CONFIG.videoSources[0]?.src || '';
+
   return (
     <div className="space-y-6">
-      <div className="bg-white border border-[#DCE5EE] rounded-[4px] p-6">
-        <p className="text-[11px] font-bold uppercase tracking-[0.09em] text-[#0C65B5]">
-          SITE MEDIA
-        </p>
-        <h2 className="text-[20px] font-bold text-[#071D3D] mt-1">
-          Media &amp; Hero Video
-        </h2>
-        <p className="text-[13px] text-[#52677B] mt-1">
-          {updatedProjectCount} of {PORTFOLIO_PROJECTS.length} projects using custom uploads · Hero
-          video: {heroVideo ? heroVideo.fileName : 'Using photo slideshow fallback'}
-        </p>
+      {/* Firebase Auth & Sync Summary */}
+      <div className="bg-white border border-[#DCE5EE] rounded-[4px] p-6 space-y-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.09em] text-[#0C65B5]">
+              FIREBASE STORAGE &amp; FIRESTORE MEDIA
+            </p>
+            <h2 className="text-[20px] font-bold text-[#071D3D] mt-1">
+              Media &amp; Hero Video
+            </h2>
+            <p className="text-[13px] text-[#52677B] mt-1">
+              {updatedProjectCount} of {PORTFOLIO_PROJECTS.length} portfolio projects saved in Firebase ·
+              Hero video: {heroVideo ? `${heroVideo.fileName} (Firebase Storage)` : 'Bundled MP4 reel'}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            {!authReady ? (
+              <span className="text-[13px] text-[#52677B]">Checking Firebase auth…</span>
+            ) : !user ? (
+              <button
+                type="button"
+                onClick={handleSignIn}
+                className="h-[42px] px-5 bg-[#0C65B5] hover:bg-[#095294] text-white text-[13px] font-bold rounded-[4px] inline-flex items-center gap-2 cursor-pointer"
+              >
+                <LogIn size={15} aria-hidden="true" />
+                Sign in with Google to manage Firebase media
+              </button>
+            ) : (
+              <>
+                {isAdmin && (
+                  <button
+                    type="button"
+                    disabled={bulkSyncing}
+                    onClick={handleSyncAllToFirebase}
+                    className="h-[42px] px-4 bg-[#071D3D] hover:bg-[#0C65B5] disabled:bg-[#52677B] text-white text-[13px] font-bold rounded-[4px] inline-flex items-center gap-2 cursor-pointer"
+                  >
+                    <CloudUpload size={15} aria-hidden="true" />
+                    {bulkSyncing ? 'Syncing to Firebase…' : 'Sync all site media to Firebase'}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  className="h-[42px] px-4 border border-[#CBD5E1] bg-white hover:bg-[#EEF5F9] text-[#071D3D] text-[13px] font-bold rounded-[4px] inline-flex items-center gap-2 cursor-pointer"
+                >
+                  <LogOut size={14} aria-hidden="true" />
+                  Sign out ({user.email})
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+
+        {authError && (
+          <p role="alert" className="text-[13px] font-bold text-[#991B1B] inline-flex items-center gap-1.5">
+            <AlertCircle size={15} aria-hidden="true" />
+            {authError}
+          </p>
+        )}
+
+        {user && !isAdmin && (
+          <p role="alert" className="text-[13px] font-bold text-[#991B1B] inline-flex items-center gap-1.5">
+            <AlertCircle size={15} aria-hidden="true" />
+            Signed in as {user.email}. Sign in with the authorized admin Google account to upload or sync media in Firebase.
+          </p>
+        )}
+
+        {bulkSyncing && bulkProgress && bulkProgress.total > 0 && (
+          <div className="space-y-1.5 pt-1">
+            <div className="flex items-center justify-between text-[12px] text-[#52677B]">
+              <span>Uploading to Firebase: {bulkProgress.label}</span>
+              <span className="font-bold text-[#071D3D] tabular-nums">
+                {bulkProgress.completed} / {bulkProgress.total}
+              </span>
+            </div>
+            <div className="w-full h-2 bg-[#EEF5F9] rounded-full overflow-hidden">
+              <div
+                className="h-full bg-[#0C65B5] transition-all duration-150"
+                style={{
+                  width: `${Math.round((bulkProgress.completed / bulkProgress.total) * 100)}%`,
+                }}
+              />
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Hero Video Upload Panel */}
@@ -123,8 +270,8 @@ export function CloudMediaManager() {
               Homepage Cinematic Hero Video
             </div>
             <p className="text-[13px] leading-[1.6] text-[#52677B]">
-              Upload an MP4 or WebM showcase video (max 100 MB). Once saved, the homepage hero
-              automatically loops it full-bleed with play/pause controls.
+              Upload an MP4 or WebM showcase video (max 100 MB). Videos are saved permanently in
+              Firebase Storage and Firestore so they play on Vercel and every device.
             </p>
           </div>
 
@@ -135,19 +282,23 @@ export function CloudMediaManager() {
               type="file"
               accept="video/mp4,video/webm"
               className="sr-only"
-              disabled={uploadingVideo}
+              disabled={!isAdmin || uploadingVideo}
               onChange={(e) => handleHeroVideoChange(e.target.files?.[0])}
             />
             <label
               htmlFor="hero-video-upload-input"
               className={`inline-flex items-center gap-2 h-[42px] px-5 rounded-[4px] text-[13px] font-bold whitespace-nowrap ${
-                !uploadingVideo
+                isAdmin && !uploadingVideo
                   ? 'bg-[#071D3D] hover:bg-[#0C65B5] text-white cursor-pointer'
                   : 'bg-[#EEF5F9] text-[#52677B] border border-[#DCE5EE] cursor-not-allowed'
               }`}
             >
               <Upload size={14} aria-hidden="true" />
-              {uploadingVideo ? `Uploading (${videoPct}%)…` : heroVideo ? 'Replace hero video' : 'Upload hero video'}
+              {uploadingVideo
+                ? `Uploading (${videoPct}%)…`
+                : heroVideo
+                  ? 'Replace hero video in Firebase'
+                  : 'Upload hero video to Firebase'}
             </label>
           </div>
         </div>
@@ -173,10 +324,12 @@ export function CloudMediaManager() {
           </p>
         )}
 
-        {heroVideo && (
+        {activePreviewVideoSrc && (
           <div className="aspect-[16/9] max-w-[460px] rounded-[4px] overflow-hidden border border-[#DCE5EE] bg-[#071D3D]">
             <video
-              src={heroVideo.downloadUrl}
+              key={activePreviewVideoSrc}
+              src={activePreviewVideoSrc}
+              poster={HERO_MEDIA_CONFIG.videoPoster}
               controls
               muted
               playsInline
@@ -194,7 +347,7 @@ export function CloudMediaManager() {
             Our Work Portfolio Images ({PORTFOLIO_PROJECTS.length} Projects)
           </div>
           <p className="text-[13px] text-[#52677B]">
-            Replace any project image directly. No account or sign-in required.
+            Replace any project image to store it in Firebase Storage &amp; Firestore across deployments.
           </p>
         </div>
 
@@ -230,6 +383,7 @@ export function CloudMediaManager() {
           {filteredProjects.map((project) => {
             const mediaRecord = syncedMap[project.thumb];
             const inputId = `replace-img-${project.id}`;
+            const canUpload = isAdmin && replacingId !== project.id && !bulkSyncing;
             return (
               <div
                 key={project.id}
@@ -253,7 +407,7 @@ export function CloudMediaManager() {
                       {project.title}
                     </p>
                     <p className="text-[11px] text-[#52677B]">
-                      {project.categoryLabel} · {mediaRecord ? 'Custom upload' : 'Default asset'}
+                      {project.categoryLabel} · {mediaRecord ? 'Saved in Firebase' : 'Bundled asset'}
                     </p>
                   </div>
                   <div className="pt-1">
@@ -262,7 +416,7 @@ export function CloudMediaManager() {
                       type="file"
                       accept="image/webp,image/jpeg,image/png"
                       className="sr-only"
-                      disabled={replacingId === project.id}
+                      disabled={!canUpload}
                       onChange={(e) => {
                         const file = e.target.files?.[0];
                         if (file) {
@@ -274,13 +428,13 @@ export function CloudMediaManager() {
                     <label
                       htmlFor={inputId}
                       className={`w-full h-[34px] inline-flex items-center justify-center gap-1.5 text-[12px] font-bold rounded-[3px] border ${
-                        replacingId !== project.id
+                        canUpload
                           ? 'border-[#CBD5E1] text-[#071D3D] hover:border-[#0C65B5] hover:text-[#0C65B5] cursor-pointer'
                           : 'border-[#DCE5EE] text-[#94A3B8] cursor-not-allowed'
                       }`}
                     >
                       <Upload size={12} aria-hidden="true" />
-                      {replacingId === project.id ? 'Uploading…' : 'Replace image'}
+                      {replacingId === project.id ? 'Saving to Firebase…' : 'Replace image'}
                     </label>
                   </div>
                 </div>
